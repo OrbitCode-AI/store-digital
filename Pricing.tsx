@@ -1,18 +1,18 @@
-import './Pricing.css';
-import { useVar } from 'orbitcode';
+import './Pricing.css'
+import { useVar } from 'orbitcode'
 
 interface PricingPlan {
-  id: string;
-  name: string;
-  price: number;
-  period: string;
-  description: string;
-  features: string[];
-  highlighted?: boolean;
+  id: string
+  name: string
+  price: number
+  period: string
+  description: string
+  features: string[]
+  highlighted?: boolean
 }
 
 interface PricingProps {
-  plans?: PricingPlan[];
+  plans?: PricingPlan[]
 }
 
 const defaultPlans: PricingPlan[] = [
@@ -26,8 +26,8 @@ const defaultPlans: PricingPlan[] = [
       '3 free templates',
       'Community support',
       'Basic documentation',
-      'Monthly newsletter'
-    ]
+      'Monthly newsletter',
+    ],
   },
   {
     id: 'pro',
@@ -41,9 +41,9 @@ const defaultPlans: PricingPlan[] = [
       'Early access to new releases',
       'Commercial license',
       'Team collaboration',
-      'Custom requests'
+      'Custom requests',
     ],
-    highlighted: true
+    highlighted: true,
   },
   {
     id: 'lifetime',
@@ -56,29 +56,26 @@ const defaultPlans: PricingPlan[] = [
       'Lifetime updates',
       'All future products',
       '1-on-1 onboarding call',
-      'Source files included'
-    ]
-  }
-];
+      'Source files included',
+    ],
+  },
+]
 
 function Pricing({ plans = defaultPlans }: PricingProps) {
-  const [selectedPlan, setSelectedPlan] = useVar<string>('selectedPricingPlan', 'pro');
+  const [selectedPlan, setSelectedPlan] = useVar<string>('selectedPricingPlan', 'pro')
 
   return (
     <section id="pricing" className="pricing-section">
       <div className="container">
         <h2>Simple Pricing</h2>
-        <p className="section-subtitle">
-          Choose the plan that works best for you
-        </p>
+        <p className="section-subtitle">Choose the plan that works best for you</p>
 
         <div className="pricing-grid">
-          {plans.map((plan) => (
+          {plans.map(plan => (
             <div
               key={plan.id}
               className={`pricing-card ${plan.highlighted ? 'highlighted' : ''} ${selectedPlan === plan.id ? 'selected' : ''}`}
-              onClick={() => setSelectedPlan(plan.id)}
-            >
+              onClick={() => setSelectedPlan(plan.id)}>
               {plan.highlighted && <span className="recommended-badge">Recommended</span>}
 
               <h3>{plan.name}</h3>
@@ -105,12 +102,12 @@ function Pricing({ plans = defaultPlans }: PricingProps) {
         </div>
       </div>
     </section>
-  );
+  )
 }
 
 // Default export renders component in isolation for preview
 export default function PricingPreview() {
-  return <Pricing />;
+  return <Pricing />
 }
 
-export { Pricing };
+export { Pricing }

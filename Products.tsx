@@ -1,19 +1,19 @@
-import './Products.css';
-import { useVar } from 'orbitcode';
+import './Products.css'
+import { useVar } from 'orbitcode'
 
 interface Product {
-  id: string;
-  name: string;
-  description: string;
-  price: number;
-  type: string;
-  icon: string;
-  color: string;
-  featured?: boolean;
+  id: string
+  name: string
+  description: string
+  price: number
+  type: string
+  icon: string
+  color: string
+  featured?: boolean
 }
 
 interface ProductsProps {
-  products?: Product[];
+  products?: Product[]
 }
 
 const defaultProducts: Product[] = [
@@ -25,7 +25,7 @@ const defaultProducts: Product[] = [
     type: 'Template',
     icon: '🎨',
     color: '#a855f7',
-    featured: true
+    featured: true,
   },
   {
     id: '2',
@@ -34,7 +34,7 @@ const defaultProducts: Product[] = [
     price: 99,
     type: 'Course',
     icon: '🎓',
-    color: '#3b82f6'
+    color: '#3b82f6',
   },
   {
     id: '3',
@@ -43,7 +43,7 @@ const defaultProducts: Product[] = [
     price: 79,
     type: 'Template',
     icon: '📐',
-    color: '#ec4899'
+    color: '#ec4899',
   },
   {
     id: '4',
@@ -52,7 +52,7 @@ const defaultProducts: Product[] = [
     price: 39,
     type: 'Tool',
     icon: '🔍',
-    color: '#10b981'
+    color: '#10b981',
   },
   {
     id: '5',
@@ -61,7 +61,7 @@ const defaultProducts: Product[] = [
     price: 29,
     type: 'Asset',
     icon: '✨',
-    color: '#f59e0b'
+    color: '#f59e0b',
   },
   {
     id: '6',
@@ -70,23 +70,20 @@ const defaultProducts: Product[] = [
     price: 59,
     type: 'Template',
     icon: '📧',
-    color: '#64ffda'
-  }
-];
+    color: '#64ffda',
+  },
+]
 
 function ProductCard({ product }: { product: Product }) {
-  const [, setSelectedProduct] = useVar<string | null>('selectedDigitalProduct', null);
+  const [, setSelectedProduct] = useVar<string | null>('selectedDigitalProduct', null)
 
   return (
     <div
       className={`digital-product-card ${product.featured ? 'featured' : ''}`}
-      onClick={() => setSelectedProduct(product.id)}
-    >
+      onClick={() => setSelectedProduct(product.id)}>
       {product.featured && <span className="featured-badge">Popular</span>}
       <div className="product-icon" style={{ background: `${product.color}20` }}>
-        <span style={{ filter: `drop-shadow(0 0 10px ${product.color})` }}>
-          {product.icon}
-        </span>
+        <span style={{ filter: `drop-shadow(0 0 10px ${product.color})` }}>{product.icon}</span>
       </div>
       <span className="product-type">{product.type}</span>
       <h3>{product.name}</h3>
@@ -98,16 +95,14 @@ function ProductCard({ product }: { product: Product }) {
         </button>
       </div>
     </div>
-  );
+  )
 }
 
 function Products({ products = defaultProducts }: ProductsProps) {
-  const [filter, setFilter] = useVar<string>('digitalProductFilter', 'all');
+  const [filter, setFilter] = useVar<string>('digitalProductFilter', 'all')
 
-  const types = ['all', ...new Set(products.map(p => p.type))];
-  const filteredProducts = filter === 'all'
-    ? products
-    : products.filter(p => p.type === filter);
+  const types = ['all', ...new Set(products.map(p => p.type))]
+  const filteredProducts = filter === 'all' ? products : products.filter(p => p.type === filter)
 
   return (
     <section id="products" className="digital-products-section">
@@ -118,30 +113,29 @@ function Products({ products = defaultProducts }: ProductsProps) {
         </p>
 
         <div className="filter-tabs">
-          {types.map((type) => (
+          {types.map(type => (
             <button
               key={type}
               className={`filter-tab ${filter === type ? 'active' : ''}`}
-              onClick={() => setFilter(type)}
-            >
+              onClick={() => setFilter(type)}>
               {type === 'all' ? 'All Products' : type}
             </button>
           ))}
         </div>
 
         <div className="products-grid">
-          {filteredProducts.map((product) => (
+          {filteredProducts.map(product => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
       </div>
     </section>
-  );
+  )
 }
 
 // Default export renders component in isolation for preview
 export default function ProductsPreview() {
-  return <Products />;
+  return <Products />
 }
 
-export { Products, ProductCard };
+export { Products, ProductCard }

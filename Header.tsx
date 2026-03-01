@@ -1,12 +1,12 @@
-import './Header.css';
-import { useVar } from 'orbitcode';
+import './Header.css'
+import { useVar } from 'orbitcode'
 
 interface HeaderProps {
-  brandName?: string;
+  brandName?: string
 }
 
 function Header({ brandName = 'DigitalHub' }: HeaderProps) {
-  const [menuOpen, setMenuOpen] = useVar<boolean>('digitalMenuOpen', false);
+  const [menuOpen, setMenuOpen] = useVar<boolean>('digitalMenuOpen', false)
 
   return (
     <header className="digital-header">
@@ -19,8 +19,7 @@ function Header({ brandName = 'DigitalHub' }: HeaderProps) {
         <button
           className="mobile-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
+          aria-label="Toggle menu">
           ☰
         </button>
 
@@ -37,7 +36,7 @@ function Header({ brandName = 'DigitalHub' }: HeaderProps) {
         </div>
       </div>
     </header>
-  );
+  )
 }
 
 // Default export renders component in isolation for preview
@@ -46,7 +45,7 @@ export default function HeaderPreview() {
     <div className="preview-container">
       <Header brandName="DigitalPro" />
     </div>
-  );
+  )
 }
 
-export { Header };
+export { Header }

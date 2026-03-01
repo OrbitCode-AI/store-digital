@@ -1,13 +1,13 @@
-import './Hero.css';
+import './Hero.css'
 
 interface HeroProps {
-  title?: string;
-  subtitle?: string;
+  title?: string
+  subtitle?: string
 }
 
 function Hero({
   title = 'Digital Products That Elevate Your Work',
-  subtitle = 'Premium templates, courses, and tools designed for modern creators and professionals.'
+  subtitle = 'Premium templates, courses, and tools designed for modern creators and professionals.',
 }: HeroProps) {
   return (
     <section className="digital-hero">
@@ -56,12 +56,12 @@ function Hero({
         </div>
       </div>
     </section>
-  );
+  )
 }
 
 // Default export renders component in isolation for preview
 export default function HeroPreview() {
-  return <Hero />;
+  return <Hero />
 }
 
-export { Hero };
+export { Hero }

@@ -1,7 +1,7 @@
-import './Footer.css';
+import './Footer.css'
 
 interface FooterProps {
-  brandName?: string;
+  brandName?: string
 }
 
 function Footer({ brandName = 'DigitalHub' }: FooterProps) {
@@ -16,9 +16,15 @@ function Footer({ brandName = 'DigitalHub' }: FooterProps) {
             </h3>
             <p>Premium digital products for modern creators.</p>
             <div className="social-links">
-              <a href="#" aria-label="Twitter">𝕏</a>
-              <a href="#" aria-label="GitHub">⌨</a>
-              <a href="#" aria-label="Discord">💬</a>
+              <a href="#" aria-label="Twitter">
+                𝕏
+              </a>
+              <a href="#" aria-label="GitHub">
+                ⌨
+              </a>
+              <a href="#" aria-label="Discord">
+                💬
+              </a>
             </div>
           </div>
 
@@ -26,30 +32,54 @@ function Footer({ brandName = 'DigitalHub' }: FooterProps) {
             <div className="link-group">
               <h4>Products</h4>
               <ul>
-                <li><a href="#">Templates</a></li>
-                <li><a href="#">Courses</a></li>
-                <li><a href="#">Tools</a></li>
-                <li><a href="#">Assets</a></li>
+                <li>
+                  <a href="#">Templates</a>
+                </li>
+                <li>
+                  <a href="#">Courses</a>
+                </li>
+                <li>
+                  <a href="#">Tools</a>
+                </li>
+                <li>
+                  <a href="#">Assets</a>
+                </li>
               </ul>
             </div>
 
             <div className="link-group">
               <h4>Company</h4>
               <ul>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Blog</a></li>
-                <li><a href="#">Careers</a></li>
-                <li><a href="#">Press</a></li>
+                <li>
+                  <a href="#">About</a>
+                </li>
+                <li>
+                  <a href="#">Blog</a>
+                </li>
+                <li>
+                  <a href="#">Careers</a>
+                </li>
+                <li>
+                  <a href="#">Press</a>
+                </li>
               </ul>
             </div>
 
             <div className="link-group">
               <h4>Support</h4>
               <ul>
-                <li><a href="#">Help Center</a></li>
-                <li><a href="#">Contact</a></li>
-                <li><a href="#">Status</a></li>
-                <li><a href="#">Changelog</a></li>
+                <li>
+                  <a href="#">Help Center</a>
+                </li>
+                <li>
+                  <a href="#">Contact</a>
+                </li>
+                <li>
+                  <a href="#">Status</a>
+                </li>
+                <li>
+                  <a href="#">Changelog</a>
+                </li>
               </ul>
             </div>
           </div>
@@ -65,12 +95,12 @@ function Footer({ brandName = 'DigitalHub' }: FooterProps) {
         </div>
       </div>
     </footer>
-  );
+  )
 }
 
 // Default export renders component in isolation for preview
 export default function FooterPreview() {
-  return <Footer brandName="DigitalPro" />;
+  return <Footer brandName="DigitalPro" />
 }
 
-export { Footer };
+export { Footer }

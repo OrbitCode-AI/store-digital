@@ -70,7 +70,9 @@
   padding: 10px 20px;
   border-radius: 6px;
   font-weight: 600;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .btn-cta:hover {

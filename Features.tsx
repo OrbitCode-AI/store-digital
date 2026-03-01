@@ -1,47 +1,47 @@
-import './Features.css';
+import './Features.css'
 
 interface Feature {
-  icon: string;
-  title: string;
-  description: string;
+  icon: string
+  title: string
+  description: string
 }
 
 interface FeaturesProps {
-  features?: Feature[];
+  features?: Feature[]
 }
 
 const defaultFeatures: Feature[] = [
   {
     icon: '⚡',
     title: 'Instant Download',
-    description: 'Get immediate access to your purchases. No waiting, no shipping delays.'
+    description: 'Get immediate access to your purchases. No waiting, no shipping delays.',
   },
   {
     icon: '🔄',
     title: 'Lifetime Updates',
-    description: 'Receive all future updates and improvements at no additional cost.'
+    description: 'Receive all future updates and improvements at no additional cost.',
   },
   {
     icon: '📚',
     title: 'Documentation',
-    description: 'Comprehensive guides and tutorials included with every product.'
+    description: 'Comprehensive guides and tutorials included with every product.',
   },
   {
     icon: '💬',
     title: 'Priority Support',
-    description: 'Get help when you need it with our responsive support team.'
+    description: 'Get help when you need it with our responsive support team.',
   },
   {
     icon: '💰',
     title: 'Money Back Guarantee',
-    description: '30-day refund policy if you\'re not completely satisfied.'
+    description: "30-day refund policy if you're not completely satisfied.",
   },
   {
     icon: '🔒',
     title: 'Secure Checkout',
-    description: 'Your payment information is encrypted and secure.'
-  }
-];
+    description: 'Your payment information is encrypted and secure.',
+  },
+]
 
 function Features({ features = defaultFeatures }: FeaturesProps) {
   return (
@@ -65,12 +65,12 @@ function Features({ features = defaultFeatures }: FeaturesProps) {
         </div>
       </div>
     </section>
-  );
+  )
 }
 
 // Default export renders component in isolation for preview
 export default function FeaturesPreview() {
-  return <Features />;
+  return <Features />
 }
 
-export { Features };
+export { Features }
